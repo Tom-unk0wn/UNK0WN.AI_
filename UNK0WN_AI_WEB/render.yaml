@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: unk0wn-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: unk0wn-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////app/data/unk0wn.db
+      - key: UPLOAD_DIR
+        value: /app/data/uploads
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_CHAT_MODEL
+        sync: false
+      - key: OPENAI_IMAGE_MODEL
+        value: gpt-image-1
+      - key: ALLOW_REGISTRATION
+        value: "true"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: CODE_EXECUTION_ENABLED
+        value: "false"
+      - key: MAX_UPLOAD_MB
+        value: "12"
